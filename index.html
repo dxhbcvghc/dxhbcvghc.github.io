@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>去看片MV | 音乐影像观赏与MV推荐平台</title>
+<meta name="description" content="去看片MV 是一个专注音乐影像观赏的平台，提供华语与海外MV推荐、影像解析、导演风格与幕后故事，让每一次看片都更有收获。">
+<meta name="keywords" content="去看片mv,MV推荐,MV观看,音乐影像,MV解析">
+<meta name="author" content="去看片MV">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://www.qukanpian-mv.example/">
+<style>
+:root{
+  --brand:#2f5df5;
+  --brand-dark:#1f3fb8;
+  --brand-soft:#e8eefc;
+  --accent:#ff7a45;
+  --ink:#151a24;
+  --ink-2:#3c4657;
+  --muted:#6b7688;
+  --line:#dfe4ee;
+  --bg:#f6f8fd;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(24,40,90,.08);
+  --shadow-hover:0 16px 40px rgba(24,40,90,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+h1{font-size:clamp(1.6rem,4.2vw,2.6rem);font-weight:800;letter-spacing:.5px}
+h2{font-size:clamp(1.3rem,2.6vw,1.85rem);font-weight:800}
+h3{font-size:clamp(1.05rem,2vw,1.25rem);font-weight:700}
+p{margin:0 0 1em;color:var(--ink-2)}
+.container{width:min(1180px,92vw);margin:0 auto}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.15rem;color:var(--ink)}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:38px;height:38px;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),#6f8cff 60%,var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:1rem;
+  box-shadow:0 6px 16px rgba(47,93,245,.35);
+}
+.logo span small{display:block;font-size:.66rem;font-weight:500;color:var(--muted);letter-spacing:2px}
+.main-nav ul{list-style:none;display:flex;gap:.4rem;margin:0;padding:0}
+.main-nav a{
+  display:block;padding:.45rem .8rem;border-radius:9px;font-size:.95rem;
+  color:var(--ink-2);font-weight:500;transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none;outline:none}
+.nav-cta{
+  background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.55rem 1.1rem;font-size:.92rem;font-weight:600;cursor:pointer;
+  transition:background .2s,transform .2s;
+}
+.nav-cta:hover{background:var(--brand-dark);transform:translateY(-1px)}
+.burger{
+  display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;cursor:pointer;padding:0;align-items:center;justify-content:center;
+}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);position:relative;transition:.25s}
+.burger span::before,.burger span::after{
+  content:"";position:absolute;left:0;width:20px;height:2px;background:var(--ink);transition:.25s;
+}
+.burger span::before{top:-6px}
+.burger span::after{top:6px}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(120deg,#1c2f78 0%,var(--brand) 48%,#7a5cff 100%);
+}
+.hero::after{
+  content:"";position:absolute;right:-8vw;top:-100px;width:46vw;height:46vw;
+  background:radial-gradient(circle,rgba(255,122,69,.45),transparent 68%);
+  border-radius:50%;
+}
+.hero-inner{position:relative;z-index:2;padding:clamp(2.4rem,6vw,4.6rem) 0;display:grid;gap:2rem;grid-template-columns:1.15fr .85fr;align-items:center}
+.hero h1{color:#fff;margin-bottom:.5rem}
+.hero .kicker{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+  padding:.3rem .85rem;border-radius:99px;font-size:.82rem;letter-spacing:1px;margin-bottom:1.1rem;
+}
+.hero p{color:rgba(255,255,255,.9);font-size:clamp(.96rem,1.6vw,1.08rem);max-width:36em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;border-radius:11px;padding:.7rem 1.35rem;
+  font-weight:600;font-size:.95rem;cursor:pointer;border:1px solid transparent;transition:.2s;text-decoration:none;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#ff6224;transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.24);text-decoration:none}
+.hero-stats{display:flex;gap:1.6rem;margin-top:1.9rem;flex-wrap:wrap}
+.hero-stats b{display:block;font-size:1.5rem;letter-spacing:1px}
+.hero-stats span{font-size:.8rem;color:rgba(255,255,255,.8)}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.35);aspect-ratio:4/5;object-fit:cover;width:100%}
+.hero-badge{
+  position:absolute;left:-14px;bottom:22px;background:#fff;color:var(--ink);
+  padding:.7rem 1rem;border-radius:13px;box-shadow:var(--shadow);font-size:.82rem;line-height:1.45;
+}
+.hero-badge b{color:var(--brand)}
+
+/* ---------- ticker ---------- */
+.ticker{
+  background:#101a33;color:#c8d3ea;font-size:.85rem;overflow:hidden;white-space:nowrap;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.ticker-track{display:inline-flex;gap:3rem;padding:.55rem 0;animation:scroll 34s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker b{color:#ffb08a;font-weight:600}
+
+/* ---------- section base ---------- */
+section{padding:clamp(2.6rem,5.5vw,4.4rem) 0}
+.section-head{max-width:760px;margin-bottom:2rem}
+.section-head .eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:2px;font-weight:700;
+  color:var(--brand);background:var(--brand-soft);padding:.22rem .7rem;border-radius:6px;margin-bottom:.7rem;
+}
+.section-head p{font-size:1rem}
+.alt-bg{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* ---------- filter / search ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;margin-bottom:1.6rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42rem 1rem;border-radius:99px;font-size:.88rem;cursor:pointer;transition:.2s;font-weight:500;
+}
+.tag-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.tag-btn.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{position:relative;min-width:min(320px,100%)}
+.search-box input{
+  width:100%;padding:.62rem 1rem .62rem 2.4rem;border-radius:11px;border:1px solid var(--line);
+  font-size:.92rem;font-family:inherit;background:#fff;transition:.2s;
+}
+.search-box input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(47,93,245,.14)}
+.search-box svg{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--muted)}
+.filter-note{font-size:.85rem;color:var(--muted);margin:-.6rem 0 1.2rem}
+.empty-tip{display:none;padding:2rem;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* ---------- cards ---------- */
+.grid{display:grid;gap:1.4rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+  border:1px solid var(--line);transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
+.card-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#dfe4ee}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .card-media img{transform:scale(1.06)}
+.card-tag{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(16,26,51,.78);color:#fff;
+  font-size:.74rem;padding:.2rem .6rem;border-radius:6px;letter-spacing:.5px;
+}
+.card-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;flex:1}
+.card-body h3{margin-bottom:.4rem}
+.card-body p{font-size:.9rem;color:var(--muted);margin-bottom:.9rem;flex:1}
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.8rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:.75rem}
+.like-btn,.collect-btn{
+  background:none;border:0;font:inherit;font-size:.82rem;color:var(--muted);cursor:pointer;
+  display:inline-flex;align-items:center;gap:.3rem;padding:.25rem .45rem;border-radius:7px;transition:.2s;
+}
+.like-btn:hover,.collect-btn:hover{background:var(--brand-soft);color:var(--brand-dark)}
+.like-btn.liked{color:#e0463f;font-weight:600}
+.collect-btn.collected{color:var(--accent);font-weight:600}
+
+/* ---------- feature list ---------- */
+.feature-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.feature{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.2rem;
+  transition:.25s;
+}
+.feature:hover{border-color:#c3d0f5;box-shadow:var(--shadow);transform:translateY(-3px)}
+.feature .ico{
+  width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand);font-size:1.1rem;margin-bottom:.85rem;font-weight:800;
+}
+.feature h3{font-size:1.02rem;margin-bottom:.35rem}
+.feature p{font-size:.88rem;color:var(--muted);margin:0}
+
+/* ---------- article split ---------- */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center}
+.split-img{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.split-img img{width:100%;aspect-ratio:5/4;object-fit:cover}
+.split ul{padding-left:1.15rem;color:var(--ink-2);font-size:.94rem}
+.split ul li{margin-bottom:.5rem}
+.split ul li::marker{color:var(--brand)}
+
+/* ---------- timeline ---------- */
+.timeline{position:relative;margin:0;padding:0 0 0 1.4rem;list-style:none;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 1.5rem 1.2rem}
+.timeline li::before{
+  content:"";position:absolute;left:-1.95rem;top:.45rem;width:12px;height:12px;border-radius:50%;
+  background:var(--brand);border:3px solid #fff;box-shadow:0 0 0 2px var(--brand-soft);
+}
+.timeline b{display:block;font-size:.98rem;color:var(--ink)}
+.timeline span{font-size:.85rem;color:var(--muted)}
+
+/* ---------- quote card ---------- */
+.quote-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.quote{
+  background:linear-gradient(160deg,#fff, #eef2ff);border:1px solid #d9e2fb;border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);
+}
+.quote p{font-size:.94rem;color:var(--ink-2);font-style:italic}
+.quote .who{display:flex;align-items:center;gap:.65rem;margin-top:.9rem}
+.quote .who img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.quote .who b{font-size:.86rem;display:block;color:var(--ink)}
+.quote .who span{font-size:.76rem;color:var(--muted)}
+
+/* ---------- faq ---------- */
+.faq{max-width:860px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:13px;margin-bottom:.85rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;font:inherit;font-weight:600;font-size:.98rem;
+  padding:1rem 1.2rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;color:var(--ink);
+}
+.faq-q:hover{color:var(--brand-dark)}
+.faq-q .pm{font-size:1.15rem;color:var(--brand);transition:transform .25s;flex:0 0 auto}
+.faq-item.open .pm{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease}
+.faq-a p{padding:0 1.2rem 1.1rem;margin:0;font-size:.92rem;color:var(--ink-2)}
+
+/* ---------- footer ---------- */
+.site-footer{background:#101a33;color:#b8c4dc;padding:clamp(2.4rem,5vw,3.6rem) 0 1.4rem;font-size:.9rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.9rem}
+.site-footer a{color:#b8c4dc}
+.site-footer a:hover{color:#fff}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin-bottom:.5rem}
+.footer-brand p{color:#8f9cb8;font-size:.87rem;max-width:30em}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.2rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.8rem;color:#7e8aa6}
+.copy-link-btn{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#dde5f5;
+  border-radius:8px;padding:.4rem .9rem;font-size:.8rem;cursor:pointer;transition:.2s;font-family:inherit;
+}
+.copy-link-btn:hover{background:rgba(255,255,255,.2)}
+
+/* ---------- toast & backtop ---------- */
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);
+  background:#101a33;color:#fff;padding:.7rem 1.3rem;border-radius:11px;font-size:.88rem;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.3s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.backtop{
+  position:fixed;right:20px;bottom:24px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 22px rgba(47,93,245,.4);opacity:0;pointer-events:none;transition:.3s;z-index:60;
+}
+.backtop.show{opacity:1;pointer-events:auto}
+.backtop:hover{background:var(--brand-dark)}
+
+:focus-visible{outline:3px solid rgba(47,93,245,.45);outline-offset:2px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:2rem}
+  .hero-visual{max-width:420px}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .feature-row{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .quote-wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .burger{display:flex}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 18px 30px rgba(20,30,60,.1);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  .main-nav.open{max-height:340px}
+  .main-nav ul{flex-direction:column;padding:.6rem 4vw 1rem;gap:.1rem}
+  .main-nav a{padding:.7rem .6rem;font-size:1rem}
+  .nav-cta{display:none}
+  .split{grid-template-columns:1fr}
+  .grid-2,.grid-3,.feature-row,.quote-wrap{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.2rem}
+  .section-head p{font-size:.95rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top" aria-label="去看片MV 首页">
+      <span class="logo-mark">▶</span>
+      <span>去看片MV<small>WATCH · LISTEN · FEEL</small></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top">首页</a></li>
+        <li><a href="#recommend">精选推荐</a></li>
+        <li><a href="#analysis">影像解析</a></li>
+        <li><a href="#director">导演视角</a></li>
+        <li><a href="#guide">观赏指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burgerBtn" aria-expanded="false" aria-controls="mainNav" aria-label="打开或关闭导航菜单">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-inner">
+      <div>
+        <span class="kicker">◆ 音乐影像 · 观看 · 解读</span>
+        <h1 id="heroTitle">去看片MV</h1>
+        <p>去看片MV 是一个为爱乐者准备的音乐影像观赏平台。我们相信每一支 MV 都是一段被压缩的时光：镜头语言、编曲情绪与歌者表达在几分钟里交汇。我们筛选值得反复回看的作品，拆解画面背后的叙事结构，让“看一支片子”成为一次完整的审美体验。</p>
+        <div class="hero-actions">
+          <a href="#recommend" class="btn btn-primary">开始今日片单</a>
+          <a href="#analysis" class="btn btn-ghost">先看影像解析</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>1,280+</b><span>已收录 MV 作品</span></div>
+          <div><b>96</b><span>深度影像解析</span></div>
+          <div><b>4.9/5</b><span>观众回看满意度</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=70" alt="去看片MV 平台上歌者在舞台灯光中演唱的音乐影像画面" loading="eager" width="900" height="1125">
+        <div class="hero-badge"><b>本周主推</b><br>《逆光十四行》导演剪辑版</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span><b>新片</b> 《潮汐来信》完整版上线，海雾摄影与长镜头调度成为讨论焦点</span>
+      <span><b>解析</b> 一支 MV 为什么需要“留白”？从剪辑节奏说起</span>
+      <span><b>导演</b> 沈屿谈影像叙事：镜头不是装饰，是第二段主歌</span>
+      <span><b>片单</b> 城市深夜主题 MV 精选，适合一个人反复回看</span>
+      <span><b>新片</b> 《潮汐来信》完整版上线，海雾摄影与长镜头调度成为讨论焦点</span>
+      <span><b>解析</b> 一支 MV 为什么需要“留白”？从剪辑节奏说起</span>
+    </div>
+  </div>
+
+  <!-- 精选推荐 -->
+  <section id="recommend" aria-labelledby="recTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">精选推荐</span>
+        <h2 id="recTitle">今天值得去看的 MV 片单</h2>
+        <p>我们把近期在去看片MV 被反复回看的作品整理成片单，从抒情长镜头到街头叙事，覆盖不同情绪与观看场景。你可以按标签筛选，也可以直接搜索片名或歌手。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="tags" id="tagGroup" role="group" aria-label="按类型筛选 MV">
+          <button class="tag-btn active" data-tag="all">全部</button>
+          <button class="tag-btn" data-tag="叙事">叙事影像</button>
+          <button class="tag-btn" data-tag="舞台">舞台现场</button>
+          <button class="tag-btn" data-tag="城市">城市主题</button>
+          <button class="tag-btn" data-tag="自然">自然光影</button>
+        </div>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+          <input type="search" id="searchInput" placeholder="搜索片名 / 歌手 / 导演" aria-label="搜索 MV 片名、歌手或导演">
+        </div>
+      </div>
+      <p class="filter-note" id="filterNote" aria-live="polite">当前展示 6 支作品</p>
+
+      <div class="grid grid-3" id="cardGrid">
+        <article class="card" data-tag="自然" data-keywords="潮汐来信 林澈 沈屿 海雾">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?auto=format&fit=crop&w=800&q=70" alt="《潮汐来信》MV 中女歌手在海雾与礁石间行走的画面" loading="lazy" width="800" height="450">
+            <span class="card-tag">自然光影</span>
+          </div>
+          <div class="card-body">
+            <h3>《潮汐来信》</h3>
+            <p>以海岸线为叙事主轴，长镜头跟随歌者一路走向潮水。摄影在清晨的低色温里保留了大量呼吸感，适合在下雨的傍晚打开。</p>
+            <div class="card-meta">
+              <span>林澈 · 导演 沈屿</span>
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="like-count">312</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="城市" data-keywords="逆光十四行 苏念 夜行 霓虹">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=800&q=70" alt="《逆光十四行》MV 中城市夜景霓虹灯下的街拍镜头" loading="lazy" width="800" height="450">
+            <span class="card-tag">城市主题</span>
+          </div>
+          <div class="card-body">
+            <h3>《逆光十四行》</h3>
+            <p>霓虹、雨棚与便利店灯光构成三段式结构。剪辑把副歌切成连续跳切，像在夜色里快步穿行，越看越有回味。</p>
+            <div class="card-meta">
+              <span>苏念 · 导演 何弦</span>
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="like-count">487</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="舞台" data-keywords="静默焰火 陆屿 现场 乐队">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=70" alt="《静默焰火》MV 中乐队在舞台灯光下现场演奏的场景" loading="lazy" width="800" height="450">
+            <span class="card-tag">舞台现场</span>
+          </div>
+          <div class="card-body">
+            <h3>《静默焰火》</h3>
+            <p>一镜到底的现场版本，镜头在乐手之间缓慢移动，把鼓点与灯光明暗对齐。适合想感受现场空气感的观众。</p>
+            <div class="card-meta">
+              <span>陆屿乐队 · 导演 顾行</span>
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="like-count">265</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="叙事" data-keywords="旧唱片行 程野 叙事 回忆">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&w=800&q=70" alt="《旧唱片行》MV 中翻找黑胶唱片的温暖室内画面" loading="lazy" width="800" height="450">
+            <span class="card-tag">叙事影像</span>
+          </div>
+          <div class="card-body">
+            <h3>《旧唱片行》</h3>
+            <p>用一间唱片店的黄昏讲完一段没说完的告别。画面几乎不移动，靠光线的变化推进情绪，是典型的静态叙事佳作。</p>
+            <div class="card-meta">
+              <span>程野 · 导演 温迟</span>
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="like-count">391</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="叙事" data-keywords="候鸟信件 江眠 叙事 公路">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=70" alt="《候鸟信件》MV 中公路与远处山脊的旅人视角画面" loading="lazy" width="800" height="450">
+            <span class="card-tag">叙事影像</span>
+          </div>
+          <div class="card-body">
+            <h3>《候鸟信件》</h3>
+            <p>公路片结构，把三段旅途串成一封写给远方的信。色调偏冷，但副歌的暖光切换让整支片子有了呼吸。</p>
+            <div class="card-meta">
+              <span>江眠 · 导演 沈屿</span>
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="like-count">208</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="城市" data-keywords="凌晨四点 白川 城市 便利店">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=70" alt="《凌晨四点》MV 中舞台逆光里的人像剪影画面" loading="lazy" width="800" height="450">
+            <span class="card-tag">城市主题</span>
+          </div>
+          <div class="card-body">
+            <h3>《凌晨四点》</h3>
+            <p>便利店、出租车与空旷街道组成一幅凌晨城市素描。剪接克制，把情绪留在人物的停顿里，适合深夜独自观看。</p>
+            <div class="card-meta">
+              <span>白川 · 导演 何弦</span>
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="like-count">356</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="empty-tip" id="emptyTip">没有找到匹配的 MV，换个关键词或标签试试。</div>
+    </div>
+  </section>
+
+  <!-- 观看价值 -->
+  <section class="alt-bg" aria-labelledby="valueTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">为什么看 MV</span>
+        <h2 id="valueTitle">一支好 MV，值得多看几遍</h2>
+        <p>在去看片MV，我们不把 MV 当作歌曲的附属品。影像与音乐是两条并行的叙事线，第二次观看时，你往往会发现第一次忽略的细节。</p>
+      </div>
+      <div class="feature-row">
+        <div class="feature">
+          <div class="ico">01</div>
+          <h3>镜头里的情绪</h3>
+          <p>景别、焦段与运动方式会直接改变听感。了解镜头语言，能让同一首歌听出不同的层次。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">02</div>
+          <h3>剪辑对齐节拍</h3>
+          <p>画面切换与鼓点的关系是 MV 的隐藏节奏。注意副歌前的静帧，往往就是情绪转折点。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">03</div>
+          <h3>美术与色彩叙事</h3>
+          <p>一场戏的色调变化常常对应人物的心理变化，从冷调到暖光的过渡就是一次叙事推进。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">04</div>
+          <h3>导演的个人标记</h3>
+          <p>熟悉导演后，你会从构图偏好、镜头长度和取景地中辨认出属于他的表达习惯。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 影像解析 -->
+  <section id="analysis" aria-labelledby="anaTitle">
+    <div class="container">
+      <div class="split">
+        <div class="split-img">
+          <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=70" alt="音乐影像解析栏目中录影棚内的剪辑台与监看画面" loading="lazy" width="900" height="720">
+        </div>
+        <div>
+          <span class="eyebrow">影像解析</span>
+          <h2 id="anaTitle">从“看热闹”到“看门道”</h2>
+          <p>我们拆解过近百支作品，发现观众最常忽略的不是剧情，而是节奏。MV 的时长有限，导演必须在极短时间里完成情绪起落，因此每一个空镜、每一次推镜都带有目的。</p>
+          <ul>
+            <li><strong>开场 8 秒：</strong>决定观众是否继续看下去，多数作品会用环境音或一个特写建立氛围。</li>
+            <li><strong>主歌留白：</strong>让歌词成为画面的旁白，减少动作，留出呼吸空间。</li>
+            <li><strong>副歌释放：</strong>色彩饱和度、运动镜头与剪辑频率往往在此刻同时提升。</li>
+            <li><strong>结尾回望：</strong>用一个与开场呼应的镜头闭合叙事，形成记忆点。</li>
+          </ul>
+          <p>当你能识别这些结构，再看新片时就会有清晰的观察路径，也会更理解创作者在有限预算内做的取舍。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 导演视角 -->
+  <section id="director" class="alt-bg" aria-labelledby="dirTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">导演视角</span>
+        <h2 id="dirTitle">他们把 MV 拍成了短电影</h2>
+        <p>在去看片MV，我们长期关注几位在音乐影像领域持续探索的导演。他们的共同点是不依赖炫技，而是让画面服务于歌曲的情绪结构。</p>
+      </div>
+      <div class="quote-wrap">
+        <div class="quote">
+          <p>“镜头不是装饰，它其实在替第二段主歌说话。观众记住的从来不是某个特技，而是那种被理解的感觉。”</p>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&q=60" alt="MV 导演沈屿的人物肖像照" loading="lazy" width="80" height="80">
+            <div><b>沈屿</b><span>海雾叙事 / 长镜头偏好</span></div>
+          </div>
+        </div>
+        <div class="quote">
+          <p>“城市有一种天然的分镜感，只要你在正确的时间站在街角，光会自己把故事搭好。我们要做的只是别打断它。”</p>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=80&q=60" alt="MV 导演何弦的人物肖像照" loading="lazy" width="80" height="80">
+            <div><b>何弦</b><span>城市夜色 / 跳切节奏</span></div>
+          </div>
+        </div>
+        <div class="quote">
+          <p>“我更喜欢让歌手站在现场里唱，而不是对着一块绿幕。真实的空间会回馈给你意想不到的细节。”</p>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=80&q=60" alt="MV 导演顾行的人物肖像照" loading="lazy" width="80" height="80">
+            <div><b>顾行</b><span>现场影像 / 一镜到底</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 观赏指南时间线 -->
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="container">
+      <div class="split" style="grid-template-columns:.95fr 1.05fr">
+        <div>
+          <span class="eyebrow">观赏指南</span>
+          <h2 id="guideTitle">一次完整的看片流程</h2>
+          <p>很多人看完一支 MV 只记得旋律，其实影像信息是可以被有意识地接收的。下面这套流程，是去看片MV 编辑组常用的观看方式，适用于大部分叙事型作品。</p>
+          <p>你不需要逐帧分析，也不必做笔记。只要按顺序看两遍，第一遍感受，第二遍观察，就已经能收获完全不同的体验。</p>
+          <a class="btn btn-primary" href="#recommend" style="margin-top:.6rem">挑一支片单开始</a>
+        </div>
+        <ol class="timeline">
+          <li><b>第一遍：关掉弹幕，完整感受</b><span>只看情绪走向，不暂停、不思考结构。</span></li>
+          <li><b>第二遍：关注开场与结尾</b><span>看首尾是否呼应，判断导演是否完成叙事闭合。</span></li>
+          <li><b>第三遍：留意剪辑与节拍</b><span>找副歌前的那一两个静帧，情绪转折通常就在那里。</span></li>
+          <li><b>延伸：看看幕后与导演访谈</b><span>了解取景地与拍摄周期，会刷新你对画面的理解。</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 动态资讯卡片 互动 -->
+  <section class="alt-bg" aria-labelledby="newsTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">站内动态</span>
+        <h2 id="newsTitle">最近在去看片MV 发生的讨论</h2>
+        <p>以下是编辑组与观众近期关注度较高的内容。你可以收藏感兴趣的话题，或把页面链接分享给同样喜欢音乐影像的朋友。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=70" alt="音乐影像讨论会现场的听众与投影画面" loading="lazy" width="800" height="450">
+            <span class="card-tag">专题</span>
+          </div>
+          <div class="card-body">
+            <h3>为什么海雾成了今年 MV 的高频意象</h3>
+            <p>从《潮汐来信》到多支独立作品，海雾提供了天然的柔焦与不确定感。我们整理了三支代表性作品，聊了聊摄影组如何用自然光完成叙事。</p>
+            <div class="card-meta">
+              <span>2026 年 12 月 · 影像观察</span>
+              <button class="collect-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=70" alt="舞台灯光下的现场演出与观众互动画面" loading="lazy" width="800" height="450">
+            <span class="card-tag">现场</span>
+          </div>
+          <div class="card-body">
+            <h3>一镜到底现场 MV 的拍摄难度在哪里</h3>
+            <p>长镜头不是炫技，而是对调度和灯光的极限考验。我们邀请了《静默焰火》的制作团队，聊了聊彩排里那些被删掉的走位。</p>
+            <div class="card-meta">
+              <span>2026 年 11 月 · 幕后手记</span>
+              <button class="collect-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faqTitle">关于去看片MV 的问答</h2>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">去看片MV 的推荐依据是什么？<span class="pm">+</span></button>
+          <div class="faq-a"><p>我们综合影像完成度、叙事结构、摄影与美术表现，以及观众的反复回看率来筛选。推荐不代表排名，更看重作品在有限篇幅内是否完成了一次完整的表达。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">为什么同一支 MV 要看两遍？<span class="pm">+</span></button>
+          <div class="faq-a"><p>第一遍关注情绪，第二遍才能看见结构。影像信息密度很高，第一次观看往往被旋律带走，第二遍你会注意到镜头之间的呼应和剪辑节奏。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">可以按自己的口味筛选片单吗？<span class="pm">+</span></button>
+          <div class="faq-a"><p>可以。页面上方的标签与搜索框支持按类型、片名、歌手或导演进行筛选，结果会实时更新。如果没有匹配内容，我们会给出提示。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">收藏和点赞会保存吗？<span class="pm">+</span></button>
+          <div class="faq-a"><p>当前版本中，点赞与收藏会即时在页面上给出状态反馈，方便你整理自己的观看清单。清除浏览器数据后状态会重置。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何分享喜欢的影像解析？<span class="pm">+</span></button>
+          <div class="faq-a"><p>页面底部提供复制链接按钮，点击后即可获得当前页面地址，方便分享给同样喜欢音乐影像的朋友。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>去看片MV</h3>
+        <p>专注音乐影像的观赏与解读平台。我们希望每一支值得看第二遍的 MV，都能被更多人认真看见。</p>
+      </div>
+      <div>
+        <h3>浏览</h3>
+        <ul>
+          <li><a href="#recommend">精选推荐</a></li>
+          <li><a href="#analysis">影像解析</a></li>
+          <li><a href="#director">导演视角</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>栏目</h3>
+        <ul>
+          <li><a href="#guide">观赏指南</a></li>
+          <li><a href="#newsTitle">站内动态</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系</h3>
+        <ul>
+          <li><a href="mailto:hello@qukanpian-mv.example">hello@qukanpian-mv.example</a></li>
+          <li><a href="#top">回到顶部</a></li>
+          <li><button class="copy-link-btn" id="copyLinkBtn" type="button">复制页面链接</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 去看片MV · 音乐影像观赏平台</span>
+      <span>内容用于影像交流与观赏参考</span>
+    </div>
+  </div>
+</footer>
+
+<button class="backtop" id="backTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"去看片MV",
+      "url":"https://www.qukanpian-mv.example/",
+      "description":"专注音乐影像观赏与解读的平台，提供华语与海外 MV 推荐、影像解析与幕后故事。",
+      "inLanguage":"zh-CN"
+    },
+    {
+      "@type":"Organization",
+      "name":"去看片MV",
+      "url":"https://www.qukanpian-mv.example/",
+      "description":"去看片MV 是一个面向音乐影像爱好者的观赏与解析平台。",
+      "contactPoint":{"@type":"ContactPoint","email":"hello@qukanpian-mv.example","contactType":"customer support"}
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"去看片MV 的推荐依据是什么？","acceptedAnswer":{"@type":"Answer","text":"综合影像完成度、叙事结构、摄影与美术表现以及观众反复回看率来筛选作品。"}},
+        {"@type":"Question","name":"为什么同一支 MV 要看两遍？","acceptedAnswer":{"@type":"Answer","text":"第一遍关注情绪，第二遍才能看见结构与剪辑节奏之间的呼应。"}},
+        {"@type":"Question","name":"可以按自己的口味筛选片单吗？","acceptedAnswer":{"@type":"Answer","text":"可以通过标签与搜索框按类型、片名、歌手或导演实时筛选。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burgerBtn');
+  var nav = document.getElementById('mainNav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 标签筛选 + 搜索过滤 */
+  var tagGroup = document.getElementById('tagGroup');
+  var searchInput = document.getElementById('searchInput');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var filterNote = document.getElementById('filterNote');
+  var emptyTip = document.getElementById('emptyTip');
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tagOk = (activeTag === 'all') || card.getAttribute('data-tag') === activeTag;
+      var kw = (card.getAttribute('data-keywords') || '') + ' ' + card.textContent;
+      var qOk = !q || kw.toLowerCase().indexOf(q) > -1;
+      var show = tagOk && qOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    filterNote.textContent = '当前展示 ' + visible + ' 支作品';
+    emptyTip.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  tagGroup.addEventListener('click', function(e){
+    var btn = e.target.closest('.tag-btn');
+    if(!btn) return;
+    Array.prototype.forEach.call(tagGroup.querySelectorAll('.tag-btn'), function(b){
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    activeTag = btn.getAttribute('data-tag');
+    applyFilter();
+  });
+
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞状态与数字变化 */
+  Array.prototype.forEach.call(document.querySelectorAll('.like-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('.like-count');
+      var n = parseInt(countEl.textContent, 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      countEl.textContent = liked ? n + 1 : Math.max(0, n - 1);
+      btn.firstChild.nodeValue = liked ? '♥ ' : '♡ ';
+      toast(liked ? '已点赞，感谢你的喜欢' : '已取消点赞');
+    });
+  });
+
+  /* 收藏切换 */
+  Array.prototype.forEach.call(document.querySelectorAll('.collect-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('collected');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      toast(on ? '已加入收藏，稍后可在本机回看' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 折叠 */
+  Array.prototype.forEach.call(document.querySelectorAll('.faq-q'), function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var answer = item.querySelector('.faq-a');
+      var isOpen = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      answer.style.maxHeight = isOpen ? (answer.scrollHeight + 20) + 'px' : '0px';
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLinkBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){ toast('页面链接已复制，去分享给同好吧'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, function(){ toast('复制失败，请手动复制地址栏链接'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ toast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ backTop.classList.add('show'); }
+    else{ backTop.classList.remove('show'); }
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
